@@ -16,4 +16,18 @@ test.describe('Вхід у Tasteorama', () => {
 
     await expect(page).toHaveURL('/');
   });
+
+  test('неправильний пароль показує помилку і не переводить на головну', async ({ page }) => {
+    const emailField = page.locator('#email');
+    const passwordField = page.locator('#password');
+    const submitButton = page.locator('button[type="submit"]');
+    const errorMessage = page.locator('.Toastify__toast--error'); // Локатор знайдено через DevTools у HW3. Клас позначає toast-помилку та не містить згенерованого хешу
+
+    await emailField.fill(process.env.TEST_EMAIL);
+    await passwordField.fill('wrongpassword');
+    await submitButton.click();
+
+    await expect(errorMessage).toContainText('UnauthorizedError'); // toContainText перевіряє наявність очікуваного тексту, не вимагаючи повного збігу
+    await expect(page).toHaveURL('/auth/login');
+  });
 });
