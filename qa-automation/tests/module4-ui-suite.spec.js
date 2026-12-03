@@ -69,4 +69,15 @@ test.describe('Список рецептів Tasteorama', () => {
 
     await expect(resetFilterBtn).toBeEnabled();
   });
+
+  test('відкрити конкретний рецепт за назвою через фільтр за текстом', async ({ page }) => {
+    const recipeName = 'Christmas cake';
+    const recipeCard = page.getByRole('article').filter({ hasText: recipeName });
+    const learnMoreBtn = recipeCard.getByRole('button', { name: 'Learn more' });
+
+    await learnMoreBtn.click();
+    await expect(page.getByRole('heading', { name: recipeName, level: 1, exact: true })).toBeVisible(); // Перевіряємо, що сторінка рецепта завантажилася і відображає його назву
+    await expect(page).toHaveURL(/\/recipes\/\d+$/); // ID рецепта може змінюватися, тому перевіряємо маршрут регулярним виразом
+  });
+  
 });
