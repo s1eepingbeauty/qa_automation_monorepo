@@ -31,3 +31,16 @@ test.describe('Вхід у Tasteorama', () => {
     await expect(page).toHaveURL('/auth/login');
   });
 });
+
+test.describe('Список рецептів Tasteorama', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('перша картка списку рецептів видима', async ({ page }) => {
+    const recipeCards = page.locator('article');
+
+    await expect(recipeCards).not.toHaveCount(0);
+    await expect(recipeCards.first()).toBeVisible(); // Вибираємо першу картку за позицією, оскільки це прямо вимагає тестовий сценарій
+  });
+});
