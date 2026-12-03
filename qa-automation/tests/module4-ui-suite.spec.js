@@ -43,4 +43,30 @@ test.describe('Список рецептів Tasteorama', () => {
     await expect(recipeCards).not.toHaveCount(0);
     await expect(recipeCards.first()).toBeVisible(); // Вибираємо першу картку за позицією, оскільки це прямо вимагає тестовий сценарій
   });
+
+  test('кнопка попередньої сторінки стає активною після переходу вперед', async ({ page }) => {
+    const prevPageBtn = page.locator('button[aria-label="previous page"]');
+    const nextPageBtn = page.locator('button[aria-label="next page"]');
+
+    await expect(prevPageBtn).toBeDisabled();
+    await nextPageBtn.click();
+    await expect(prevPageBtn).toBeEnabled();
+  });
+
+  test('кнопка Reset filters стає активною після вбору категорії рецептів', async ({ page }) => {
+    // Локатори вибрано за роллю та доступною назвою елементів, без залежності від CSS-класів
+    const filterBtn = page.getByRole('button', { name: 'Filters' });
+    const resetFilterBtn = page.getByRole('button', { name: 'Reset Filters' });
+    const categoryDropdown = page.getByText('Category');
+    const categoryOption = page.getByRole('option', { name: 'Dessert' });
+
+    await filterBtn.click();
+    await expect(resetFilterBtn).toBeDisabled();
+
+    await categoryDropdown.click();
+    await expect(categoryOption).toBeVisible();
+    await categoryOption.click();
+
+    await expect(resetFilterBtn).toBeEnabled();
+  });
 });
