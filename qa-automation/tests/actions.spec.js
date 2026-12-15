@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+import path from 'node:path';
 
 test('click search button', async ({ page }) => {
    await page.goto('http://localhost:5173/')
@@ -37,5 +38,13 @@ test('add recipe', async ({ page }) => {
    await page.locator('#password').fill('Foodies2025!')
    await page.getByRole('button', { name: 'Login' }).click()
    await page.locator('a[href="/add-recipe"]').click()
-   await page.locator('#photoInput').setInputFiles(['data/test-image.jpg'])
+
+   //await page.locator('#photoInput').setInputFiles(['data/test-image.jpg'])
+
+   /* При запуску через розширення Playwright у VS Code шлях 'data/test-image.jpg' викликав помилку ENOENT: no such file or directory, stat 'D:\QA\qa_automation_monorepo\data\test-image.jpg'
+    При використанні 'qa-automation/data/test-image.jpg' помилка виникала вже у графічному режимі (UI Mode).
+    Причина: різні робочі директорії залежно від способу запуску*/
+
+   //Формуємо абсолютний шлях до зображення незалежно від робочої директорії
+   await page.locator('#photoInput').setInputFiles(path.join(__dirname, '../data/test-image.jpg'));
 });
