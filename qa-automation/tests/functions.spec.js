@@ -1,16 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-// хелпер функція для генерації випадкового email
-function generateRandomEmail(prefix) {
-  const randomString = Math.floor(Math.random() * 10000); // генеруємо випадкове число
-  return `${prefix}_${randomString}@test.com`;
-}
-
-//         назва функції         параметри функції
-function calculateFinalPrice(price, discountPercent) {
-  const discount = price * (discountPercent / 100);
-  return price - discount; // повертає ціну зі знижкою
-}
+import { generateRandomEmail, calculateFinalPrice } from '../helpers'; // імпортуємо функції з файлу helpers.js
 
 test('реєстрація нового користувача', async ({ page }) => {
   const email = generateRandomEmail('user'); // викликаємо функцію для генерації випадкового email
